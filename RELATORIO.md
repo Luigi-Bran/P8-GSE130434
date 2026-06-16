@@ -68,8 +68,6 @@ O PCA foi utilizado para visualizar a similaridade entre as amostras e possívei
 
 ![PCA](results/deseq2/PCA.png)
 
-**Sugestão para apresentação:** descrever se as amostras se agrupam conforme a exposição ao BPA, dieta ou interação entre ambos.
-
 ## Volcano Plot
 
 O Volcano Plot resume simultaneamente a magnitude das alterações de expressão e sua significância estatística.
