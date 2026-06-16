@@ -1,0 +1,10 @@
+reference/genes.gtf
+reference/transcriptome.fa
+reference/index.html
+reference/salmon_index/
+data/
+*.sra
+*.fastq
+*.fastq.gz
+.snakemake/
+logs/

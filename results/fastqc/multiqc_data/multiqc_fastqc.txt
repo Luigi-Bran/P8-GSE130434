@@ -1,0 +1,25 @@
+Sample	Filename	File type	Encoding	Total Sequences	Total Bases	Sequences flagged as poor quality	Sequence length	%GC	total_deduplicated_percentage	avg_sequence_length	median_sequence_length	basic_statistics	per_base_sequence_quality	per_tile_sequence_quality	per_sequence_quality_scores	per_base_sequence_content	per_sequence_gc_content	per_base_n_content	sequence_length_distribution	sequence_duplication_levels	overrepresented_sequences	adapter_content
+SRR8984486_1	SRR8984486_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	34147563.0	2.5 Gbp	0.0	75.0	51.0	25.42767791538376	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984486_2	SRR8984486_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	34147563.0	2.5 Gbp	0.0	75.0	51.0	28.644870211090893	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984487_1	SRR8984487_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	33588851.0	2.5 Gbp	0.0	75.0	51.0	27.061127078295787	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984487_2	SRR8984487_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	33588851.0	2.5 Gbp	0.0	75.0	51.0	30.152896053371304	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984488_1	SRR8984488_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	37667907.0	2.8 Gbp	0.0	75.0	51.0	23.689658587198227	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984488_2	SRR8984488_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	37667907.0	2.8 Gbp	0.0	75.0	51.0	27.656567547119177	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984489_1	SRR8984489_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	35274386.0	2.6 Gbp	0.0	75.0	51.0	24.798607477446016	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984489_2	SRR8984489_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	35274386.0	2.6 Gbp	0.0	75.0	51.0	28.141094167286234	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984490_1	SRR8984490_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	32817569.0	2.4 Gbp	0.0	75.0	50.0	30.04357566359433	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984490_2	SRR8984490_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	32817569.0	2.4 Gbp	0.0	75.0	50.0	33.20168211814516	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984491_1	SRR8984491_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	29843219.0	2.2 Gbp	0.0	75.0	51.0	28.815647818304306	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984491_2	SRR8984491_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	29843219.0	2.2 Gbp	0.0	75.0	51.0	31.866228185791957	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984492_1	SRR8984492_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	34837075.0	2.6 Gbp	0.0	75.0	51.0	25.18066748561958	75.0	75	pass	pass	fail	pass	fail	pass	pass	pass	fail	warn	pass
+SRR8984492_2	SRR8984492_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	34837075.0	2.6 Gbp	0.0	75.0	51.0	28.846149933884696	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984493_1	SRR8984493_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	36793027.0	2.7 Gbp	0.0	75.0	51.0	26.834386072043202	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984493_2	SRR8984493_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	36793027.0	2.7 Gbp	0.0	75.0	51.0	30.64202398025408	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984494_1	SRR8984494_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	32917629.0	2.4 Gbp	0.0	75.0	50.0	25.041616600762808	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984494_2	SRR8984494_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	32917629.0	2.4 Gbp	0.0	75.0	51.0	28.68745117519419	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984495_1	SRR8984495_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	32668224.0	2.4 Gbp	0.0	75.0	50.0	29.733878151823024	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984495_2	SRR8984495_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	32668224.0	2.4 Gbp	0.0	75.0	50.0	32.88315152651216	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984496_1	SRR8984496_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	35208528.0	2.6 Gbp	0.0	75.0	51.0	24.884310281664778	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984496_2	SRR8984496_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	35208528.0	2.6 Gbp	0.0	75.0	51.0	28.23910442333416	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass
+SRR8984497_1	SRR8984497_1.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	32944546.0	2.4 Gbp	0.0	75.0	51.0	26.576708992003557	75.0	75	pass	pass	fail	pass	fail	warn	pass	pass	fail	warn	pass
+SRR8984497_2	SRR8984497_2.fastq.gz	Conventional base calls	Sanger / Illumina 1.9	32944546.0	2.4 Gbp	0.0	75.0	51.0	30.455263265340708	75.0	75	pass	pass	warn	pass	warn	warn	pass	pass	fail	warn	pass

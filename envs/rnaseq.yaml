@@ -1,0 +1,14 @@
+channels:
+  - conda-forge
+  - bioconda
+
+dependencies:
+  - r-base
+  - bioconductor-deseq2
+  - bioconductor-tximport
+  - bioconductor-clusterprofiler
+  - bioconductor-org.rn.eg.db
+  - bioconductor-rtracklayer
+  - r-ggplot2
+  - r-pheatmap
+  - r-ggrepel

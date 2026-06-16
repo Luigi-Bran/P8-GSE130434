@@ -1,0 +1,10 @@
+{
+    "salmon_version": "1.11.4",
+    "index": "reference/salmon_index",
+    "libType": "A",
+    "mates1": "data/raw/SRR8984497_1.fastq.gz",
+    "mates2": "data/raw/SRR8984497_2.fastq.gz",
+    "threads": "4",
+    "output": "results/salmon/SRR8984497",
+    "auxDir": "aux_info"
+}
