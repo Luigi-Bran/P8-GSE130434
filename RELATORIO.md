@@ -1,115 +1,154 @@
-# Relatório Científico – Pipeline de Análise de RNA-seq
+# Relatório de Análise de RNA-seq
 
-## Resumo
+## Introdução
 
-Este projeto implementa um pipeline automatizado para análise de dados de RNA-seq utilizando Snakemake e ferramentas amplamente empregadas em bioinformática. O fluxo realiza download dos dados, controle de qualidade, quantificação da expressão gênica, análise de expressão diferencial e geração de visualizações e análises de enriquecimento funcional.
+O bisfenol A (BPA) é um composto amplamente utilizado na fabricação de plásticos policarbonatos e resinas epóxi e é conhecido por atuar como um desregulador endócrino. Diversos estudos demonstram que a exposição ao BPA pode alterar processos fisiológicos importantes, incluindo metabolismo, reprodução e regulação gênica.
 
----
+Neste trabalho foi analisado um conjunto de dados de RNA-seq proveniente do estudo publicado por Wang *et al.* (2020), cujo objetivo foi investigar os efeitos da exposição ao BPA e da dieta sobre a expressão gênica em **Rattus norvegicus**. Para isso, foi desenvolvido um pipeline reprodutível utilizando Snakemake, permitindo automatizar todas as etapas da análise transcriptômica.
 
-# Objetivos
-
-* Automatizar o processamento de dados de RNA-seq.
-* Garantir reprodutibilidade por meio do Snakemake e ambientes Conda.
-* Identificar genes diferencialmente expressos entre as condições experimentais.
-* Produzir visualizações que auxiliem na interpretação biológica dos resultados.
-* Realizar análises de enriquecimento funcional utilizando Gene Ontology (GO) e KEGG.
+O objetivo principal foi identificar genes diferencialmente expressos e processos biológicos potencialmente afetados pelos tratamentos experimentais, utilizando ferramentas modernas de bioinformática e análise estatística.
 
 ---
 
-# Metodologia
+# Materiais e Métodos
 
-## 1. Download dos dados
+## Dataset
 
-As amostras foram obtidas diretamente do Sequence Read Archive (SRA) utilizando `prefetch` e `fasterq-dump`.
+O conjunto de dados corresponde a amostras de **Rattus norvegicus** obtidas por RNA-seq, envolvendo diferentes condições experimentais relacionadas à exposição ao BPA e à dieta.
 
-## 2. Controle de qualidade
+Foram analisadas 12 amostras experimentais (SRR8984486–SRR8984497), organizadas conforme o arquivo `samples.tsv`.
 
-Os arquivos FASTQ foram avaliados utilizando FastQC e posteriormente resumidos em um relatório único por meio do MultiQC.
+## Pipeline computacional
 
-## 3. Quantificação de expressão
+O pipeline foi implementado em **Snakemake** e incluiu as seguintes etapas:
 
-Foi utilizado o Salmon para pseudoalinhamento e quantificação da abundância dos transcritos.
+1. Download dos dados utilizando `prefetch` e `fasterq-dump`;
+2. Controle de qualidade com **FastQC**;
+3. Consolidação dos relatórios utilizando **MultiQC**;
+4. Indexação do transcriptoma com **Salmon**;
+5. Quantificação da expressão utilizando **Salmon**;
+6. Importação das abundâncias por meio do **tximport**;
+7. Análise de expressão diferencial utilizando **DESeq2**;
+8. Construção de gráficos exploratórios (PCA, Volcano Plot, MA Plot e Heatmap);
+9. Enriquecimento funcional utilizando **clusterProfiler** para Gene Ontology (GO) e KEGG.
 
-## 4. Agregação para nível gênico
+## Modelo estatístico
 
-As estimativas do Salmon foram importadas utilizando o pacote `tximport`, empregando um arquivo `tx2gene` para converter transcritos em genes.
+A análise de expressão diferencial foi realizada utilizando o pacote **DESeq2**, empregando o seguinte desenho experimental:
 
-## 5. Expressão diferencial
+```r
+design = ~ bpa + diet + bpa:diet
+```
 
-A análise estatística foi conduzida com o pacote DESeq2 considerando um modelo com fatores experimentais para BPA, dieta e interação entre eles.
-
-## 6. Enriquecimento funcional
-
-Genes diferencialmente expressos foram utilizados em análises de enriquecimento funcional com `clusterProfiler`, incluindo Gene Ontology (GO) e vias KEGG.
+Foram considerados genes diferencialmente expressos aqueles com **p-valor ajustado (`padj`) inferior a 0,05**.
 
 ---
 
 # Resultados
 
-## PCA
+## Controle de qualidade
 
-A Análise de Componentes Principais mostrou agrupamento das amostras de acordo com as condições experimentais, indicando que parte importante da variabilidade dos dados está associada aos tratamentos aplicados.
+As análises realizadas pelo FastQC e resumidas pelo MultiQC indicaram boa qualidade geral das leituras de sequenciamento. Não foram observados problemas críticos que justificassem a realização de trimming, permitindo prosseguir diretamente para a etapa de quantificação.
 
-## Heatmap
+## Quantificação da expressão
 
-O heatmap dos genes mais variáveis revelou padrões consistentes de expressão entre grupos de amostras, sugerindo perfis transcricionais distintos.
+A quantificação foi realizada utilizando Salmon em modo de pseudoalinhamento contra o transcriptoma de referência de *Rattus norvegicus*.
 
-## Volcano Plot
+As taxas de mapeamento variaram entre **84,35% e 89,54%**, apresentando média aproximada de **87,4%**, indicando excelente qualidade do alinhamento e adequada correspondência das leituras com o transcriptoma de referência.
 
-O volcano plot permitiu visualizar simultaneamente magnitude da alteração de expressão (log2 Fold Change) e significância estatística (-log10 do valor ajustado de p), destacando genes potencialmente diferencialmente expressos.
+## Expressão diferencial
 
-## MA Plot
+A análise com DESeq2 identificou **372 genes diferencialmente expressos** (`padj < 0,05`).
 
-O gráfico MA demonstrou a distribuição das mudanças de expressão em função da abundância média dos genes, indicando que a maior parte permanece próxima de log2FoldChange igual a zero enquanto um subconjunto apresenta alterações relevantes.
+Os genes com maior magnitude de alteração encontram-se listados no arquivo `results/deseq2/top20_genes.csv`.
 
-## Enriquecimento funcional
+## Análise de Componentes Principais (PCA)
 
-Foram realizadas análises de enriquecimento para termos de Gene Ontology (GO) e vias KEGG utilizando os genes significativamente diferencialmente expressos, permitindo investigar possíveis processos biológicos e vias moleculares afetadas pelos tratamentos.
-
----
-
-# Organização do pipeline
-
-O projeto está estruturado em módulos independentes:
-
-* Download das amostras
-* Conversão para FASTQ
-* Controle de qualidade
-* Geração de relatório MultiQC
-* Construção do índice do Salmon
-* Quantificação da expressão
-* Importação via tximport
-* Análise diferencial com DESeq2
-* Geração de gráficos
-* Enriquecimento funcional
-
-Essa modularização facilita manutenção, reutilização e reprodução do fluxo completo.
-
----
-
-# Reprodutibilidade
-
-Toda a análise é executada por meio do Snakemake, com gerenciamento automático das dependências utilizando ambientes Conda específicos para cada etapa. Dessa forma, o pipeline pode ser reproduzido em diferentes sistemas mantendo consistência entre execuções.
-
----
-
-# Conclusão
-
-O pipeline desenvolvido fornece uma solução automatizada e reprodutível para análise de RNA-seq, desde a obtenção dos dados até a interpretação biológica dos resultados. A integração entre Salmon, tximport, DESeq2 e clusterProfiler permite identificar alterações de expressão gênica e explorar seu possível impacto funcional, enquanto as visualizações produzidas auxiliam na inspeção da qualidade dos dados e na interpretação dos padrões observados.
-
-
-## PCA
+O PCA foi utilizado para visualizar a similaridade entre as amostras e possíveis agrupamentos decorrentes das condições experimentais.
 
 ![PCA](results/deseq2/PCA.png)
 
+**Sugestão para apresentação:** descrever se as amostras se agrupam conforme a exposição ao BPA, dieta ou interação entre ambos.
+
 ## Volcano Plot
 
-![Volcano](results/deseq2/volcano.png)
+O Volcano Plot resume simultaneamente a magnitude das alterações de expressão e sua significância estatística.
+
+![Volcano Plot](results/deseq2/volcano.png)
+
+Genes localizados nas regiões extremas representam aqueles com maior alteração de expressão e maior evidência estatística de diferencialidade.
 
 ## Heatmap
 
+O Heatmap apresenta o padrão de expressão dos principais genes diferencialmente expressos entre as amostras.
+
 ![Heatmap](results/deseq2/heatmap.png)
+
+A figura permite visualizar agrupamentos de genes e amostras com perfis de expressão semelhantes.
 
 ## MA Plot
 
+O gráfico MA representa a relação entre abundância média e alteração de expressão para todos os genes analisados.
+
 ![MA Plot](results/deseq2/MA.png)
+
+## Enriquecimento funcional
+
+### Gene Ontology (GO)
+
+A análise de enriquecimento identificou processos biológicos associados principalmente à:
+
+* Regulação da expressão gênica circadiana;
+* Regulação do ritmo circadiano;
+* Metabolismo de corpos cetônicos;
+* Resposta a nutrientes;
+* Metabolismo de álcoois;
+* Processos catabólicos de pequenas moléculas;
+* Regulação do metabolismo lipídico;
+* Transporte de ânions orgânicos;
+* Metabolismo de esteroides.
+
+![GO](results/deseq2/GO.pdf)
+
+### KEGG
+
+As principais vias enriquecidas incluíram:
+
+* Metabolismo de éteres lipídicos;
+* Digestão e absorção de carboidratos;
+* Metabolismo do piruvato;
+* Via de sinalização da p53;
+* Digestão e absorção de lipídios;
+* Biossíntese de hormônios esteroides;
+* Metabolismo do retinol;
+* Biossíntese de cofatores;
+* Metabolismo de glicerofosfolipídios;
+* Ritmo circadiano.
+
+![KEGG](results/deseq2/KEGG.pdf)
+
+---
+
+# Discussão
+
+A análise transcriptômica identificou **372 genes diferencialmente expressos**, indicando que as condições experimentais avaliadas promoveram alterações significativas na expressão gênica.
+
+As análises de enriquecimento funcional evidenciaram forte participação de processos relacionados ao metabolismo lipídico, metabolismo energético, metabolismo de esteroides e ritmo circadiano. Esses resultados são biologicamente plausíveis, considerando o papel conhecido do BPA como desregulador endócrino e seu potencial impacto sobre vias metabólicas e hormonais.
+
+Além disso, a identificação da via de sinalização da p53 sugere possíveis respostas celulares relacionadas ao estresse e mecanismos de manutenção da integridade celular.
+
+De forma geral, os resultados obtidos são compatíveis com a hipótese central do artigo original, reforçando que a exposição ao BPA pode provocar alterações importantes no perfil transcriptômico dos organismos estudados.
+
+---
+
+# Referências
+
+1. Wang X. et al. (2020). *Nature Communications*. https://doi.org/10.1038/s41467-020-15847-z
+
+2. Love MI, Huber W, Anders S. **DESeq2: Moderated estimation of fold change and dispersion for RNA-seq data.** Genome Biology (2014).
+
+3. Patro R. et al. **Salmon provides fast and bias-aware quantification of transcript expression.** Nature Methods (2017).
+
+4. Soneson C., Love MI., Robinson MD. **Differential analyses for RNA-seq: transcript-level estimates improve gene-level inferences.** F1000Research (2015).
+
+5. Yu G. et al. **clusterProfiler: an R package for comparing biological themes among gene clusters.** OMICS (2012).
